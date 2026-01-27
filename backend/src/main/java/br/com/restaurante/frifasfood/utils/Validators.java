@@ -9,4 +9,10 @@ public class Validators {
                 && password.matches(".*[!@#$%^&*()].*");
     }
 
+    public static boolean isEmailValid(String email) {
+        return email != null
+                && email.length() <= 254
+                && email.matches("^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$");
+    }
+
 }

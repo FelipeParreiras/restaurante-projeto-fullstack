@@ -1,5 +1,6 @@
 package br.com.restaurante.frifasfood.models;
 
+import br.com.restaurante.frifasfood.models.enums.Role;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -33,10 +34,14 @@ public class User {
     @Column(nullable = false, updatable = false)
     private Instant createdAt = Instant.now();
 
-    public User(String username, String email, String password) {
+    @Column(nullable = false, length = 120)
+    private Role role;
+
+    public User(String username, String email, String password, Role role) {
         this.username = username;
         this.email = email;
         this.password = password;
+        this.role = role;
 
     }
 }

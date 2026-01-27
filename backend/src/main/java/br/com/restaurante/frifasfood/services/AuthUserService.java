@@ -26,7 +26,7 @@ public class AuthUserService implements IAuthUserService {
         String identificator = dto.identificator();
         String rawPassword = dto.password();
 
-        User user = usersRepository.findByUsername(identificator)
+        User user = usersRepository.findByUsername(identificator.toLowerCase())
                 .or(() -> usersRepository.findByEmail(identificator))
                 .orElseThrow(() -> new IllegalArgumentException("Usuário não encontrado"));
 
